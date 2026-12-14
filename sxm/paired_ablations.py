@@ -4,13 +4,12 @@ import argparse
 import hashlib
 import json
 import random
-import re
 import statistics
 import subprocess
 import time
 from collections import Counter
 from contextlib import ExitStack
-from decimal import Decimal
+from grading import answer, numeric
 from pathlib import Path
 
 import numpy as np
@@ -21,7 +20,6 @@ from workload import Group, build
 PIN = "5c9616c9af109ecec0fdf193221d3f5be6f05922"
 TWO = (0, 8)
 FOUR = (0, 4, 8, 12)
-NUMBER = r"-?\d+(?:\.\d+)?"
 CONSTANTS = (
     "seconds_per_step",
     "seconds_per_mlp_token",
@@ -30,17 +28,14 @@ CONSTANTS = (
 )
 
 
-def numeric(text):
-    text = text.strip().replace(",", "")
-    return str(Decimal(text).normalize()) if re.fullmatch(NUMBER, text) else None
-
-
-def answer(text):
-    final = text.split("</think>")[-1].replace(",", "")
-    matches = re.findall(r"\\boxed\{\s*(" + NUMBER + r")\s*\}", final)
-    if not matches:
-        matches = re.findall(r"(?:####|final answer\s*[:=])\s*\$?(" + NUMBER + r")\b", final, re.I)
-    return numeric(matches[-1]) if matches else numeric(final)
+def verify_math_batch(name, payload, keys):
+    """Compare ordered IDs, gold answers, input token IDs and caps to the archived study."""
+    archive = Path(__file__).resolve().parents[1] / "data/gsm8k.json"
+    saved = json.loads(archive.read_text())
+    dense = next(r for r in saved["rows"] if r["group"] == name and r["arm"] == "fixed-0")
+    digest = hashlib.sha256(json.dumps(payload, separators=(",", ":")).encode()).hexdigest()
+    if keys != [(a["id"], a["gold"]) for a in dense["answers"]] or digest != saved["prompt_sha256"][name]:
+        raise ValueError(f"{name} differs from the archived GSM8K inputs. Check data, tokenizer and template.")
 
 
 def math_groups(args, tok):
@@ -76,6 +71,8 @@ def math_groups(args, tok):
                 raise ValueError(row["idx"])
             keys.append((row["idx"], gold))
             payload.append((ids, args.cap))
+        if args.groups == 2 and args.cap == 512:
+            verify_math_batch(f"gsm-{index}", payload, keys)
         yield f"gsm-{index}", True, payload, keys
 
 
