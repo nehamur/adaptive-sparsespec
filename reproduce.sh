@@ -34,11 +34,16 @@ export HF_HOME="$root/hf" HF_HUB_CACHE="$root/hf/hub" INSTALL_PREFIX="$upstream/
 export LD_LIBRARY_PATH="$INSTALL_PREFIX/lib:/usr/local/cuda/lib64"
 python -m pip install transformers==4.57.6 tokenizers==0.22.2 huggingface_hub==0.36.2
 python -m pip freeze > "$out/environment.txt"
-python - <<'PY'
+# SparseSpec parses model size from the final path component.
+# Keep the pinned snapshot and give it a run-local model name.
+model="$out/Qwen3-1.7B"
+python - "$model" <<'PY'
+import sys
+from pathlib import Path
 from huggingface_hub import snapshot_download
-snapshot_download("Qwen/Qwen3-1.7B", revision="70d244cc86ccca08cf5af4e1e306ecf908b1ad5e")
+snapshot = snapshot_download("Qwen/Qwen3-1.7B", revision="70d244cc86ccca08cf5af4e1e306ecf908b1ad5e")
+Path(sys.argv[1]).symlink_to(Path(snapshot).resolve(), target_is_directory=True)
 PY
-model="$HF_HOME/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
 if [[ $mode == gsm8k || $mode == all ]]; then
     python sxm/paired_ablations.py math --model "$model" --upstream "$upstream" --output "$out/baselines"
     python sxm/gsm8k.py "$upstream" "$out/adaptive" "$out/baselines/measurements.jsonl" "$model"
