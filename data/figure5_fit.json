@@ -1,0 +1,27 @@
+{
+  "runs": [
+    "sxm-results/grid/grid-20261201T174932Z",
+    "sxm-results/round/round-20261201T204913Z",
+    "sxm-results/round-grid/round-20261201T220133Z",
+    "sxm-results/accept/accept-20261201T225606Z"
+  ],
+  "splits": [
+    "dev",
+    "validation"
+  ],
+  "rows": 224,
+  "constants": {
+    "seconds_per_step": 0.002752890652606622,
+    "seconds_per_mlp_token": 1.9162508842795377e-05,
+    "seconds_per_cache_token_read": 3.152943441651201e-08,
+    "seconds_per_cycle": 0.0042704759972513615
+  },
+  "acceptance": {
+    "chat/k=4": 0.9457163958641064,
+    "reasoning/k=4": 0.8940133792193268,
+    "chat/k=8": 0.8985250737463126,
+    "reasoning/k=8": 0.796969354786756,
+    "chat/k=12": 0.9673105497771174,
+    "reasoning/k=12": 0.7162640984090355
+  }
+}
