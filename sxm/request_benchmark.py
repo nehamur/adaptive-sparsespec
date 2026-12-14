@@ -9,6 +9,7 @@ off-then-on switch, each compared with dense outputs.
 
 import argparse
 import gzip
+import hashlib
 import json
 from collections import defaultdict
 from math import exp, log
@@ -135,6 +136,20 @@ def main():
             for j in range(args.groups):
                 group = Group(f"test-{200 + 2 * i + j}", batch, context, reasoning, args.cap)
                 inputs.append((group, True, build(tokenizer, group, "test", True)))
+    # Record exact input order and caps outside the timed portion of each benchmark.
+    manifest = {}
+    for group, mixed, payload in inputs:
+        digest = hashlib.sha256(json.dumps(payload, separators=(",", ":")).encode()).hexdigest()
+        manifest[group.name] = dict(batch=group.batch, context=group.context, mixed=mixed,
+                                    reasoning=group.reasoning, sha256=digest)
+    if not args.fixture and args.groups == 2 and args.cap == 2048 and not args.check and (args.round or args.spread):
+        journal = Path(__file__).resolve().parents[1] / "data/throughput.jsonl"
+        expected = {r["group"]: {k: r[k] for k in ("batch", "context", "mixed", "reasoning")}
+                    for r in map(json.loads, journal.read_text().splitlines()) if r["arm"] == "dense"}
+        if expected != {name: {k: v for k, v in info.items() if k != "sha256"}
+                        for name, info in manifest.items()}:
+            raise ValueError("Throughput workload definitions differ from the recorded study.")
+    (args.output / "inputs.json").write_text(json.dumps(manifest, indent=2))
     warmup = next(payload for group, _, payload in inputs if group.reasoning)
 
     def routed(payload, reasoning, lengths):
