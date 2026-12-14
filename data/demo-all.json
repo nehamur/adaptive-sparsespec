@@ -1,0 +1,476 @@
+{
+ "measured_on_gpu": true,
+ "source": "sxm-results/router/router-20261203T005653Z, first test batch of each workload",
+ "model": "Qwen/Qwen3-1.7B",
+ "cap": 2048,
+ "workloads": [
+  "short",
+  "long",
+  "8x512-chat",
+  "32x2048",
+  "64x2048",
+  "128x512",
+  "64x4096",
+  "128x2048",
+  "32x2048-mixed",
+  "64x2048-mixed"
+ ],
+ "rows": [
+  {
+   "workload": "short",
+   "cell": [
+    8,
+    512,
+    true,
+    false
+   ],
+   "arm": "dense",
+   "seconds": 6.659392565023154,
+   "tokens": 16384,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "long",
+   "cell": [
+    32,
+    8192,
+    true,
+    false
+   ],
+   "arm": "dense",
+   "seconds": 33.62892130808905,
+   "tokens": 65536,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "8x512-chat",
+   "cell": [
+    8,
+    512,
+    false,
+    false
+   ],
+   "arm": "dense",
+   "seconds": 0.1459558999631554,
+   "tokens": 140,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "32x2048",
+   "cell": [
+    32,
+    2048,
+    true,
+    false
+   ],
+   "arm": "dense",
+   "seconds": 14.583306587068364,
+   "tokens": 65536,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "64x2048",
+   "cell": [
+    64,
+    2048,
+    true,
+    false
+   ],
+   "arm": "dense",
+   "seconds": 23.081951841013506,
+   "tokens": 131072,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "128x512",
+   "cell": [
+    128,
+    512,
+    true,
+    false
+   ],
+   "arm": "dense",
+   "seconds": 22.45113387191668,
+   "tokens": 262144,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "64x4096",
+   "cell": [
+    64,
+    4096,
+    true,
+    false
+   ],
+   "arm": "dense",
+   "seconds": 35.561544470954686,
+   "tokens": 131072,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "128x2048",
+   "cell": [
+    128,
+    2048,
+    true,
+    false
+   ],
+   "arm": "dense",
+   "seconds": 40.54945598402992,
+   "tokens": 262144,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "32x2048-mixed",
+   "cell": [
+    32,
+    2048,
+    true,
+    true
+   ],
+   "arm": "dense",
+   "seconds": 11.4914424859453,
+   "tokens": 40960,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "64x2048-mixed",
+   "cell": [
+    64,
+    2048,
+    true,
+    true
+   ],
+   "arm": "dense",
+   "seconds": 16.93437141017057,
+   "tokens": 81920,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "short",
+   "cell": [
+    8,
+    512,
+    true,
+    false
+   ],
+   "arm": "native-8",
+   "seconds": 10.537084666080773,
+   "tokens": 16384,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "long",
+   "cell": [
+    32,
+    8192,
+    true,
+    false
+   ],
+   "arm": "native-8",
+   "seconds": 22.733291540993378,
+   "tokens": 65536,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "8x512-chat",
+   "cell": [
+    8,
+    512,
+    false,
+    false
+   ],
+   "arm": "native-8",
+   "seconds": 0.17343986802734435,
+   "tokens": 147,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "32x2048",
+   "cell": [
+    32,
+    2048,
+    true,
+    false
+   ],
+   "arm": "native-8",
+   "seconds": 15.560963393887505,
+   "tokens": 65536,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "64x2048",
+   "cell": [
+    64,
+    2048,
+    true,
+    false
+   ],
+   "arm": "native-8",
+   "seconds": 19.988752671983093,
+   "tokens": 131072,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "128x512",
+   "cell": [
+    128,
+    512,
+    true,
+    false
+   ],
+   "arm": "native-8",
+   "seconds": 21.704943998949602,
+   "tokens": 262144,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "64x4096",
+   "cell": [
+    64,
+    4096,
+    true,
+    false
+   ],
+   "arm": "native-8",
+   "seconds": 23.90906184911728,
+   "tokens": 131072,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "128x2048",
+   "cell": [
+    128,
+    2048,
+    true,
+    false
+   ],
+   "arm": "native-8",
+   "seconds": 31.431677093030885,
+   "tokens": 262144,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "32x2048-mixed",
+   "cell": [
+    32,
+    2048,
+    true,
+    true
+   ],
+   "arm": "native-8",
+   "seconds": 13.808221605839208,
+   "tokens": 40960,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "64x2048-mixed",
+   "cell": [
+    64,
+    2048,
+    true,
+    true
+   ],
+   "arm": "native-8",
+   "seconds": 16.826220140093938,
+   "tokens": 81920,
+   "choices": null,
+   "off_tokens": null
+  },
+  {
+   "workload": "short",
+   "cell": [
+    8,
+    512,
+    true,
+    false
+   ],
+   "arm": "round",
+   "seconds": 7.128787497989833,
+   "tokens": 16384,
+   "choices": {},
+   "off_tokens": 16392
+  },
+  {
+   "workload": "long",
+   "cell": [
+    32,
+    8192,
+    true,
+    false
+   ],
+   "arm": "round",
+   "seconds": 20.92847162601538,
+   "tokens": 65536,
+   "choices": {
+    "0": 10,
+    "4": 6,
+    "8": 3009,
+    "12": 3747
+   },
+   "off_tokens": 680
+  },
+  {
+   "workload": "8x512-chat",
+   "cell": [
+    8,
+    512,
+    false,
+    false
+   ],
+   "arm": "round",
+   "seconds": 0.15026975399814546,
+   "tokens": 140,
+   "choices": {},
+   "off_tokens": 148
+  },
+  {
+   "workload": "32x2048",
+   "cell": [
+    32,
+    2048,
+    true,
+    false
+   ],
+   "arm": "round",
+   "seconds": 13.905359891010448,
+   "tokens": 65536,
+   "choices": {
+    "0": 541,
+    "4": 8135,
+    "8": 1299
+   },
+   "off_tokens": 17083
+  },
+  {
+   "workload": "64x2048",
+   "cell": [
+    64,
+    2048,
+    true,
+    false
+   ],
+   "arm": "round",
+   "seconds": 19.914724373957142,
+   "tokens": 131072,
+   "choices": {
+    "0": 103,
+    "4": 21937,
+    "8": 3535
+   },
+   "off_tokens": 5992
+  },
+  {
+   "workload": "128x512",
+   "cell": [
+    128,
+    512,
+    true,
+    false
+   ],
+   "arm": "round",
+   "seconds": 21.155497507890686,
+   "tokens": 262144,
+   "choices": {
+    "0": 1341,
+    "4": 30125
+   },
+   "off_tokens": 124551
+  },
+  {
+   "workload": "64x4096",
+   "cell": [
+    64,
+    4096,
+    true,
+    false
+   ],
+   "arm": "round",
+   "seconds": 25.375483081210405,
+   "tokens": 131072,
+   "choices": {
+    "0": 52,
+    "4": 2972,
+    "8": 14637,
+    "12": 570
+   },
+   "off_tokens": 2106
+  },
+  {
+   "workload": "128x2048",
+   "cell": [
+    128,
+    2048,
+    true,
+    false
+   ],
+   "arm": "round",
+   "seconds": 31.464672582922503,
+   "tokens": 262144,
+   "choices": {
+    "0": 61,
+    "4": 44714,
+    "8": 7456,
+    "12": 6
+   },
+   "off_tokens": 3525
+  },
+  {
+   "workload": "32x2048-mixed",
+   "cell": [
+    32,
+    2048,
+    true,
+    true
+   ],
+   "arm": "round",
+   "seconds": 11.989966955967247,
+   "tokens": 40960,
+   "choices": {
+    "0": 568,
+    "4": 276,
+    "8": 719,
+    "12": 4
+   },
+   "off_tokens": 31108
+  },
+  {
+   "workload": "64x2048-mixed",
+   "cell": [
+    64,
+    2048,
+    true,
+    true
+   ],
+   "arm": "round",
+   "seconds": 15.424425320001319,
+   "tokens": 81920,
+   "choices": {
+    "0": 245,
+    "4": 7180,
+    "8": 4508,
+    "12": 21
+   },
+   "off_tokens": 12593
+  }
+ ]
+}
