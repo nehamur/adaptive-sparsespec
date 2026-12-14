@@ -120,7 +120,50 @@ def correctness(out, rows, near):
     table(out / "near.csv", [stats])
 
 
-def throughput(out, paths):
+def reconstruct(arms):
+    """Replay calibration-only choices against matching adaptive-engine timings."""
+    fit = json.loads((archive / "figure5_fit.json").read_text())
+    if fit["splits"] != ["dev", "validation"] or fit["rows"] != 224:
+        raise ValueError("Expected the Figure 5 calibration fit")
+    c, g, a, h = fit["constants"].values()
+    samples = defaultdict(list)
+    for arm in ("fixed-8", "router-2", "router-4"):
+        for r in arms[arm]:
+            if r["engine"] != "adaptive":
+                raise ValueError("Expected adaptive-engine timings")
+            k = 8 if arm == "fixed-8" else r["router_k"]
+            samples[r["group"], k].append(r)
+
+    for arm, options in (("router-2", (0, 8)), ("router-4", (0, 4, 8, 12))):
+        estimates = []
+        for r in arms[arm]:
+            b, ctx = r["batch"], r["context"]
+            kind = "reasoning" if r["reasoning"] else "chat"
+            cap = 2048 if r["reasoning"] else 64
+            output = cap * 0.625 if r["mixed"] else cap
+            length = ctx + output / 2
+            sparse = min(1, max(0.05, 192 / length))
+
+            def score(k):
+                # Scalar equivalent of cost_model.predicted_seconds without NumPy.
+                alpha = fit["acceptance"][f"{kind}/k={k}"] if k else 0
+                cycles = output / (1 + k * alpha)
+                steps = cycles * (k + 1)
+                mlp = cycles * (2 * k + 1) * b + b * ctx
+                reads = cycles * (k * sparse + 1) * b * length
+                return c * steps + g * mlp + a * reads + (h * cycles if k else 0)
+
+            k = min(options, key=score)
+            rows = samples[r["group"], k]
+            if not rows:
+                raise ValueError(f"No timing for {r['group']} at k={k}")
+            estimates.append(dict(group=r["group"], k=k,
+                                  tokens=sum(x["tokens"] for x in rows) / len(rows),
+                                  seconds=sum(x["seconds"] for x in rows) / len(rows)))
+        arms[arm] = estimates
+
+
+def throughput(out, paths, replay=False):
     arms = defaultdict(list)
     for path in paths:
         for row in read(path if path.is_file() else path / "measurements.jsonl"):
@@ -129,6 +172,8 @@ def throughput(out, paths):
     assert len(groups) == 20
     if len(arms) != 8:
         raise ValueError("Expected eight throughput policies.")
+    if replay:
+        reconstruct(arms)
     rates = {}
     for arm, rows in arms.items():
         assert len(rows) == 20 and {r["group"] for r in rows} == groups
@@ -136,7 +181,8 @@ def throughput(out, paths):
     table(
         out / "throughput.csv",
         [
-            dict(policy=a, tokens_per_s=round(v, 2), vs_dense=round(v / rates["dense"], 4),
+            dict(policy=a, source="reconstructed" if replay and a.startswith("router-") else "measured",
+                 tokens_per_s=round(v, 2), vs_dense=round(v / rates["dense"], 4),
                  batches=len(arms[a]), total_tokens=sum(r["tokens"] for r in arms[a]),
                  total_seconds=sum(r["seconds"] for r in arms[a]))
             for a, v in rates.items()
@@ -152,7 +198,7 @@ if __name__ == "__main__":
         data = json.loads((archive / "gsm8k.json").read_text())
         check_responses(data["rows"])
         correctness(out, data["rows"], data["near"])
-        throughput(out, [archive / "throughput.jsonl"])
+        throughput(out, [archive / "throughput.jsonl"], replay=True)
     if mode in ("gsm8k", "all"):
         rows = read(out / "baselines/measurements.jsonl")
         for path in sorted((out / "adaptive").glob("*.jsonl")):
