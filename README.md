@@ -14,13 +14,15 @@ MIT 6.5940 · Fall 2026 · Yuqing Liu, Lauren Shen, Neha Muramalla, Mihika Dusad
 |---|---:|---:|
 | Dense | 5,156 | 1.00× |
 | Upstream SparseSpec, fixed 8 | 5,986 | 1.16× |
-| Per batch, 0 or 8 (estimated) | 6,091 | 1.18× |
-| Per batch, all four choices (estimated) | 6,124 | 1.19× |
+| Per batch, 0 or 8 | 6,135 | 1.19× |
+| Per batch, all four choices | 6,104 | 1.18× |
 | **Per round** | **6,226** | **1.21×** |
 | Per request | 5,824 | 1.13× |
 | Per request, drafting always on | 5,859 | 1.14× |
 
-**How we reconstructed the two per-batch estimates.** The original router fit included test rows. For Figure 5, we used a [fit from development and validation only](data/figure5_fit.json). For each batch, replay selects k, averages the [recorded](data/throughput.jsonl) output counts and times for that batch and k on the adaptive engine, then divides total tokens by total time. The original live router rows (6,135 and 6,104 tokens/s) remain in the archive. Fresh GPU runs time the calibration-only routers directly.
+All rows use [recorded GPU timings](data/throughput.jsonl). Replay divides each policy’s total output tokens by its total seconds across 20 batches. Per-round control was 1.5% faster than the two-choice router.
+
+**Per-batch calibration caveat.** Both routers used the [original cost model](data/cost_model.json), fitted on grid measurements that included test rows. Their timings are direct measurements, but they do not establish performance on fully held-out data. The [development and validation fit](data/figure5_fit.json) is retained for reference only.
 
 Use `native-8` for the upstream baseline. The extra `fixed-8` row in the CSV holds the adaptive engine at k = 8.
 
@@ -56,7 +58,7 @@ bash reproduce.sh throughput
 | `bash reproduce.sh gsm8k` | Nine policies on the same 80 questions with a 512-token limit. Writes `correctness.csv`, `choices.csv` and `near.csv` for grading, draft lengths and the first point where outputs differ. |
 | `bash reproduce.sh all` | Runs GSM8K followed by throughput and produces all four tables. |
 
-The [launcher](reproduce.sh) builds pinned SparseSpec, downloads the pinned model and tokenizer, and loads the saved [throughput router](data/figure5_fit.json), [GSM8K router](data/cost_model.json) and [online](data/request_fit.json) settings. Each run writes to a new folder under `runs/`. Stop rented GPUs when finished.
+The [launcher](reproduce.sh) builds pinned SparseSpec, downloads the pinned model and tokenizer, and loads the saved [batch router](data/cost_model.json) and [online](data/request_fit.json) settings. Each run writes to a new folder under `runs/`. Stop rented GPUs when finished.
 
 The [workload builder](sxm/workload.py) reconstructs the same batch layouts from fixed templates. The report checks that the two throughput passes used identical inputs. The original timings lack prompt hashes, so historical token identity cannot be verified. Fresh timings and BF16 outputs can vary. The script generates tables, not the figure image.
 
