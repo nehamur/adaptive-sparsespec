@@ -7,6 +7,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
+from grading import answer
+
 archive = Path(__file__).resolve().parents[1] / "data"
 
 
@@ -20,6 +22,25 @@ def table(path, records):
         w.writeheader()
         w.writerows(records)
     print(path.read_text())
+
+
+def check_responses(rows):
+    """Re-extract every prediction from the archived, deduplicated response text."""
+    responses = {}
+    for r in read(archive / "responses.jsonl"):
+        pred = answer(r["text"])
+        for arm in r["policies"]:
+            key = (r["group"], r["id"], arm)
+            if key in responses:
+                raise ValueError(f"Duplicate response for {key}")
+            responses[key] = (r["sha256"], pred)
+    for row in rows:
+        for item in row["answers"]:
+            key = (row["group"], item["id"], row["arm"])
+            if responses.pop(key) != (item["sha256"], item["pred"]):
+                raise ValueError(f"Response hash label or extracted answer differs for {key}")
+    if responses:
+        raise ValueError("Unexpected extra responses in archive")
 
 
 def correctness(out, rows, near):
@@ -106,6 +127,8 @@ def throughput(out, paths):
             arms[row["arm"]].append(row)
     groups = {r["group"] for r in arms["dense"]}
     assert len(groups) == 20
+    if len(arms) != 8:
+        raise ValueError("Expected eight throughput policies.")
     rates = {}
     for arm, rows in arms.items():
         assert len(rows) == 20 and {r["group"] for r in rows} == groups
@@ -113,7 +136,9 @@ def throughput(out, paths):
     table(
         out / "throughput.csv",
         [
-            dict(policy=a, tokens_per_s=round(v, 2), vs_dense=round(v / rates["dense"], 4))
+            dict(policy=a, tokens_per_s=round(v, 2), vs_dense=round(v / rates["dense"], 4),
+                 batches=len(arms[a]), total_tokens=sum(r["tokens"] for r in arms[a]),
+                 total_seconds=sum(r["seconds"] for r in arms[a]))
             for a, v in rates.items()
         ],
     )
@@ -123,7 +148,9 @@ if __name__ == "__main__":
     mode, target = sys.argv[1:]
     out = Path(target)
     if mode == "replay":
+        print("Offline recalculation from archived measurements only. No model inference or new timings.")
         data = json.loads((archive / "gsm8k.json").read_text())
+        check_responses(data["rows"])
         correctness(out, data["rows"], data["near"])
         throughput(out, [archive / "throughput.jsonl"])
     if mode in ("gsm8k", "all"):
@@ -132,4 +159,6 @@ if __name__ == "__main__":
             rows.extend(read(path))
         correctness(out, rows, json.loads((out / "adaptive/round_near.json").read_text()))
     if mode in ("throughput", "all"):
+        if (out / "shared/inputs.json").read_bytes() != (out / "requests/inputs.json").read_bytes():
+            raise ValueError("The throughput runs used different inputs or output limits.")
         throughput(out, [out / "shared", out / "requests"])
