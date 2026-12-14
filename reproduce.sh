@@ -51,7 +51,7 @@ if [[ $mode == gsm8k || $mode == all ]]; then
 fi
 if [[ $mode == throughput || $mode == all ]]; then
     common=(--model "$model" --upstream "$upstream" --fit data/request_fit.json)
-    python sxm/request_benchmark.py "${common[@]}" --output "$out/shared" --round --router data/cost_model.json
+    python sxm/request_benchmark.py "${common[@]}" --output "$out/shared" --round --router data/figure5_fit.json
     python sxm/request_benchmark.py "${common[@]}" --output "$out/requests" --spread --arms request request-on
     python sxm/report.py throughput "$out"
 fi
