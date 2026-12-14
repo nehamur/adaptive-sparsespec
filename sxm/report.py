@@ -1,0 +1,135 @@
+"""Recompute paired GSM8K scores and pooled throughput with the standard library."""
+
+import csv
+import json
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from statistics import median
+
+archive = Path(__file__).resolve().parents[1] / "data"
+
+
+def read(path):
+    return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def table(path, records):
+    with path.open("x", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(records[0]))
+        w.writeheader()
+        w.writerows(records)
+    print(path.read_text())
+
+
+def correctness(out, rows, near):
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["arm"]].append(row)
+    scores, choices = [], []
+    arms = [
+        "fixed-0",
+        "fixed-8",
+        "two",
+        "round",
+        "request",
+        "router-4",
+        "request-on",
+        "fixed-4",
+        "fixed-12",
+    ]
+    assert set(groups) == set(arms)
+    dense = [a for row in groups["fixed-0"] for a in row["answers"]]
+    assert len({a["id"] for a in dense}) == 80
+    for arm in arms:
+        batches = groups[arm]
+        assert [r["group"] for r in batches] == [f"gsm-{i}" for i in range(4)]
+        assert [len(r["answers"]) for r in batches] == [8, 32, 8, 32]
+        items = [a for row in batches for a in row["answers"]]
+        counts = Counter()
+        for a, b in zip(items, dense):
+            assert (a["id"], a["gold"]) == (b["id"], b["gold"])
+            ok = a["pred"] == a["gold"]
+            ref = b["pred"] == b["gold"]
+            same = a["sha256"] == b["sha256"]
+            assert not same or (a["tokens"], a["pred"]) == (b["tokens"], b["pred"])
+            counts.update(
+                correct=ok,
+                exact=same,
+                lost=ref and not ok,
+                gained=ok and not ref,
+                cap=a["tokens"] >= 512,
+                unparsed=a["pred"] is None,
+            )
+        scores.append(
+            dict(
+                policy=arm,
+                n=len(items),
+                **counts,
+                accuracy_pct=100 * counts["correct"] / len(items),
+                exact_pct=100 * counts["exact"] / len(items),
+            )
+        )
+        dynamic = arm in ("round", "request", "request-on")
+        hist = Counter()
+        for r in batches:
+            if dynamic:
+                hist.update(r["choices"])
+                hist.update(r["normal_calls"])
+            else:
+                hist[str(r["k"] if "k" in r else r["spec"]["k"])] += 1
+        assert sum(hist.values()) and set(hist) <= {"0", "4", "8", "12"}
+        choices.append(
+            dict(
+                policy=arm,
+                unit="calls" if dynamic else "batches",
+                **{"k" + k: hist[k] for k in ("0", "4", "8", "12")},
+            )
+        )
+    table(out / "correctness.csv", scores)
+    table(out / "choices.csv", choices)
+    cases, agreed = near["cases"], near["agreed"]
+    stats = dict(
+        divergences=len(cases),
+        top_two=sum(set(c["top2"]) == {c["dense"], c["other"]} for c in cases),
+        median_gap=median(c["gap"] for c in cases) if cases else None,
+        agreeing_positions=len(agreed),
+        median_agree=median(agreed) if agreed else None,
+    )
+    table(out / "near.csv", [stats])
+
+
+def throughput(out, paths):
+    arms = defaultdict(list)
+    for path in paths:
+        for row in read(path if path.is_file() else path / "measurements.jsonl"):
+            arms[row["arm"]].append(row)
+    groups = {r["group"] for r in arms["dense"]}
+    assert len(groups) == 20
+    rates = {}
+    for arm, rows in arms.items():
+        assert len(rows) == 20 and {r["group"] for r in rows} == groups
+        rates[arm] = sum(r["tokens"] for r in rows) / sum(r["seconds"] for r in rows)
+    table(
+        out / "throughput.csv",
+        [
+            dict(policy=a, tokens_per_s=round(v, 2), vs_dense=round(v / rates["dense"], 4))
+            for a, v in rates.items()
+        ],
+    )
+
+
+if __name__ == "__main__":
+    mode, target = sys.argv[1:]
+    out = Path(target)
+    if mode == "replay":
+        data = json.loads((archive / "gsm8k.json").read_text())
+        correctness(out, data["rows"], data["near"])
+        throughput(out, [archive / "throughput.jsonl"])
+    if mode in ("gsm8k", "all"):
+        rows = read(out / "baselines/measurements.jsonl")
+        for path in sorted((out / "adaptive").glob("*.jsonl")):
+            rows.extend(read(path))
+        correctness(out, rows, json.loads((out / "adaptive/round_near.json").read_text()))
+    if mode in ("throughput", "all"):
+        throughput(out, [out / "shared", out / "requests"])
