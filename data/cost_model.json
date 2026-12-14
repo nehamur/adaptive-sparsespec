@@ -1,0 +1,1296 @@
+{
+  "runs": [
+    "sxm-results/grid/grid-20261201T174932Z",
+    "sxm-results/round/round-20261201T204913Z",
+    "sxm-results/round-grid/round-20261201T220133Z",
+    "sxm-results/accept/accept-20261201T225606Z"
+  ],
+  "constants": {
+    "seconds_per_step": 0.0028016048086062567,
+    "seconds_per_mlp_token": 1.9375824552461953e-05,
+    "seconds_per_cache_token_read": 3.103653102236956e-08,
+    "seconds_per_cycle": 0.004226598458579305
+  },
+  "acceptance": {
+    "chat/k=4": 0.9386666666666666,
+    "chat/k=8": 0.9142974302897758,
+    "chat/k=12": 0.9406354515050167,
+    "reasoning/k=4": 0.8871028275395245,
+    "reasoning/k=8": 0.7854716888068736,
+    "reasoning/k=12": 0.7041980959994613
+  },
+  "model": {
+    "cells": [
+      {
+        "run": 0,
+        "batch": 8,
+        "context": 512,
+        "reasoning": false,
+        "chosen_k": 0,
+        "k": {
+          "4": {
+            "predicted_speedup": 0.8663160200169678,
+            "measured_speedup": 0.8392210636915979
+          },
+          "8": {
+            "predicted_speedup": 0.8981712703630806,
+            "measured_speedup": 0.8911634104127345
+          },
+          "12": {
+            "predicted_speedup": 0.9309167393137922,
+            "measured_speedup": 0.7119530149851606
+          }
+        }
+      },
+      {
+        "run": 0,
+        "batch": 32,
+        "context": 2048,
+        "reasoning": false,
+        "chosen_k": 12,
+        "k": {
+          "4": {
+            "predicted_speedup": 0.997327171822985,
+            "measured_speedup": 0.9897829327543519
+          },
+          "8": {
+            "predicted_speedup": 1.002022617256285,
+            "measured_speedup": 0.9805760340443546
+          },
+          "12": {
+            "predicted_speedup": 1.0023894557451831,
+            "measured_speedup": 0.9876882038921981
+          }
+        }
+      },
+      {
+        "run": 0,
+        "batch": 8,
+        "context": 512,
+        "reasoning": true,
+        "chosen_k": 0,
+        "k": {
+          "4": {
+            "predicted_speedup": 0.7527896242872643,
+            "measured_speedup": 0.7411135215380482
+          },
+          "8": {
+            "predicted_speedup": 0.7423016952084619,
+            "measured_speedup": 0.693626130411221
+          },
+          "12": {
+            "predicted_speedup": 0.6962431235583493,
+            "measured_speedup": 0.5743378976690966
+          }
+        }
+      },
+      {
+        "run": 0,
+        "batch": 128,
+        "context": 512,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.0449548067820558,
+            "measured_speedup": 1.0348224641119654
+          },
+          "8": {
+            "predicted_speedup": 0.9972631047913085,
+            "measured_speedup": 1.039277828601148
+          },
+          "12": {
+            "predicted_speedup": 0.9251734035023962,
+            "measured_speedup": 0.9271517400671996
+          }
+        }
+      },
+      {
+        "run": 0,
+        "batch": 32,
+        "context": 2048,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.0657132954509358,
+            "measured_speedup": 1.049418092677598
+          },
+          "8": {
+            "predicted_speedup": 1.0566717326909705,
+            "measured_speedup": 1.0209109966881
+          },
+          "12": {
+            "predicted_speedup": 0.997911054146742,
+            "measured_speedup": 0.9028818192350587
+          }
+        }
+      },
+      {
+        "run": 0,
+        "batch": 64,
+        "context": 2048,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.2170024858533257,
+            "measured_speedup": 1.1220800508359208
+          },
+          "8": {
+            "predicted_speedup": 1.20885258838211,
+            "measured_speedup": 1.1953089391400544
+          },
+          "12": {
+            "predicted_speedup": 1.145558895947996,
+            "measured_speedup": 1.0560638428007743
+          }
+        }
+      },
+      {
+        "run": 0,
+        "batch": 128,
+        "context": 2048,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.352820819877035,
+            "measured_speedup": 1.2363897566992172
+          },
+          "8": {
+            "predicted_speedup": 1.3469681305512282,
+            "measured_speedup": 1.3650429935816935
+          },
+          "12": {
+            "predicted_speedup": 1.2804247961618895,
+            "measured_speedup": 1.3561155601221824
+          }
+        }
+      },
+      {
+        "run": 0,
+        "batch": 64,
+        "context": 4096,
+        "reasoning": true,
+        "chosen_k": 8,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.4288651100725624,
+            "measured_speedup": 1.328382805940877
+          },
+          "8": {
+            "predicted_speedup": 1.4552953314514585,
+            "measured_speedup": 1.4884346991183806
+          },
+          "12": {
+            "predicted_speedup": 1.40141247261035,
+            "measured_speedup": 1.4437536903770174
+          }
+        }
+      },
+      {
+        "run": 0,
+        "batch": 32,
+        "context": 8192,
+        "reasoning": true,
+        "chosen_k": 8,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.4727349913782903,
+            "measured_speedup": 1.360959493068532
+          },
+          "8": {
+            "predicted_speedup": 1.5234255281551126,
+            "measured_speedup": 1.6356516194847648
+          },
+          "12": {
+            "predicted_speedup": 1.4808262707515627,
+            "measured_speedup": 1.6381430457449555
+          }
+        }
+      },
+      {
+        "run": 1,
+        "batch": 16,
+        "context": 2048,
+        "reasoning": true,
+        "chosen_k": 0,
+        "k": {
+          "4": {
+            "predicted_speedup": 0.9292177911790325,
+            "measured_speedup": 0.8587606387421086
+          },
+          "8": {
+            "predicted_speedup": 0.9210544194200089,
+            "measured_speedup": 0.8574487721080373
+          },
+          "12": {
+            "predicted_speedup": 0.8682435355518965,
+            "measured_speedup": 0.7342654019086351
+          }
+        }
+      },
+      {
+        "run": 1,
+        "batch": 24,
+        "context": 2048,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.0028422394679661,
+            "measured_speedup": 0.8467658861562452
+          },
+          "8": {
+            "predicted_speedup": 0.9946000563909401,
+            "measured_speedup": 0.9791253840382086
+          },
+          "12": {
+            "predicted_speedup": 0.9387622453287242,
+            "measured_speedup": 0.8432302838664233
+          }
+        }
+      },
+      {
+        "run": 1,
+        "batch": 48,
+        "context": 1024,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.0035193285923458,
+            "measured_speedup": 0.9045141215226998
+          },
+          "8": {
+            "predicted_speedup": 0.9792962566573266,
+            "measured_speedup": 0.9512380320009298
+          },
+          "12": {
+            "predicted_speedup": 0.9168924205006399,
+            "measured_speedup": 0.9085199329604599
+          }
+        }
+      },
+      {
+        "run": 1,
+        "batch": 128,
+        "context": 512,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.0449548067820558,
+            "measured_speedup": 0.9183993795903268
+          },
+          "8": {
+            "predicted_speedup": 0.9972631047913085,
+            "measured_speedup": 1.0530681355921931
+          },
+          "12": {
+            "predicted_speedup": 0.9251734035023962,
+            "measured_speedup": 0.8812149754436062
+          }
+        }
+      },
+      {
+        "run": 1,
+        "batch": 16,
+        "context": 4096,
+        "reasoning": true,
+        "chosen_k": 8,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.062634791806327,
+            "measured_speedup": 1.0400521083620173
+          },
+          "8": {
+            "predicted_speedup": 1.0685770745221013,
+            "measured_speedup": 1.0769406066204708
+          },
+          "12": {
+            "predicted_speedup": 1.0166197324528194,
+            "measured_speedup": 0.91627839725668
+          }
+        }
+      },
+      {
+        "run": 1,
+        "batch": 32,
+        "context": 2048,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.0657132954509358,
+            "measured_speedup": 0.8966180206911751
+          },
+          "8": {
+            "predicted_speedup": 1.0566717326909705,
+            "measured_speedup": 1.0255090387628047
+          },
+          "12": {
+            "predicted_speedup": 0.997911054146742,
+            "measured_speedup": 0.911197839317911
+          }
+        }
+      },
+      {
+        "run": 1,
+        "batch": 64,
+        "context": 2048,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.2170024858533257,
+            "measured_speedup": 1.0131564883476818
+          },
+          "8": {
+            "predicted_speedup": 1.20885258838211,
+            "measured_speedup": 1.2206668315063358
+          },
+          "12": {
+            "predicted_speedup": 1.145558895947996,
+            "measured_speedup": 1.1015779489335364
+          }
+        }
+      },
+      {
+        "run": 2,
+        "batch": 8,
+        "context": 512,
+        "reasoning": false,
+        "chosen_k": 0,
+        "k": {
+          "4": {
+            "predicted_speedup": 0.8663160200169678,
+            "measured_speedup": 0.7940030267521248
+          },
+          "8": {
+            "predicted_speedup": 0.8981712703630806,
+            "measured_speedup": 0.8728917577731709
+          },
+          "12": {
+            "predicted_speedup": 0.9309167393137922,
+            "measured_speedup": 0.7522037348041035
+          }
+        }
+      },
+      {
+        "run": 2,
+        "batch": 32,
+        "context": 2048,
+        "reasoning": false,
+        "chosen_k": 12,
+        "k": {
+          "4": {
+            "predicted_speedup": 0.997327171822985,
+            "measured_speedup": 0.9700805648285569
+          },
+          "8": {
+            "predicted_speedup": 1.002022617256285,
+            "measured_speedup": 0.9601836865843102
+          },
+          "12": {
+            "predicted_speedup": 1.0023894557451831,
+            "measured_speedup": 0.9536977757310114
+          }
+        }
+      },
+      {
+        "run": 2,
+        "batch": 8,
+        "context": 512,
+        "reasoning": true,
+        "chosen_k": 0,
+        "k": {
+          "4": {
+            "predicted_speedup": 0.7527896242872643,
+            "measured_speedup": 0.7408342966175674
+          },
+          "8": {
+            "predicted_speedup": 0.7423016952084619,
+            "measured_speedup": 0.6877110290515569
+          },
+          "12": {
+            "predicted_speedup": 0.6962431235583493,
+            "measured_speedup": 0.5873342004271835
+          }
+        }
+      },
+      {
+        "run": 2,
+        "batch": 128,
+        "context": 512,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.0449548067820558,
+            "measured_speedup": 1.037558773857146
+          },
+          "8": {
+            "predicted_speedup": 0.9972631047913085,
+            "measured_speedup": 1.0406633239083545
+          },
+          "12": {
+            "predicted_speedup": 0.9251734035023962,
+            "measured_speedup": 0.9342763344240067
+          }
+        }
+      },
+      {
+        "run": 2,
+        "batch": 32,
+        "context": 2048,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.0657132954509358,
+            "measured_speedup": 1.043938645232385
+          },
+          "8": {
+            "predicted_speedup": 1.0566717326909705,
+            "measured_speedup": 1.0185209384415632
+          },
+          "12": {
+            "predicted_speedup": 0.997911054146742,
+            "measured_speedup": 0.9257430849393293
+          }
+        }
+      },
+      {
+        "run": 2,
+        "batch": 64,
+        "context": 2048,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.2170024858533257,
+            "measured_speedup": 1.1561591909378006
+          },
+          "8": {
+            "predicted_speedup": 1.20885258838211,
+            "measured_speedup": 1.1879308389983643
+          },
+          "12": {
+            "predicted_speedup": 1.145558895947996,
+            "measured_speedup": 1.131644316816922
+          }
+        }
+      },
+      {
+        "run": 2,
+        "batch": 128,
+        "context": 2048,
+        "reasoning": true,
+        "chosen_k": 4,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.352820819877035,
+            "measured_speedup": 1.3094414797213563
+          },
+          "8": {
+            "predicted_speedup": 1.3469681305512282,
+            "measured_speedup": 1.3749697452191203
+          },
+          "12": {
+            "predicted_speedup": 1.2804247961618895,
+            "measured_speedup": 1.3387486328859313
+          }
+        }
+      },
+      {
+        "run": 2,
+        "batch": 64,
+        "context": 4096,
+        "reasoning": true,
+        "chosen_k": 8,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.4288651100725624,
+            "measured_speedup": 1.3641449918702515
+          },
+          "8": {
+            "predicted_speedup": 1.4552953314514585,
+            "measured_speedup": 1.4922990837655117
+          },
+          "12": {
+            "predicted_speedup": 1.40141247261035,
+            "measured_speedup": 1.452426500258631
+          }
+        }
+      },
+      {
+        "run": 2,
+        "batch": 32,
+        "context": 8192,
+        "reasoning": true,
+        "chosen_k": 8,
+        "k": {
+          "4": {
+            "predicted_speedup": 1.4727349913782903,
+            "measured_speedup": 1.4482075980628797
+          },
+          "8": {
+            "predicted_speedup": 1.5234255281551126,
+            "measured_speedup": 1.6083245263988235
+          },
+          "12": {
+            "predicted_speedup": 1.4808262707515627,
+            "measured_speedup": 1.6745146379017875
+          }
+        }
+      },
+      {
+        "run": 3,
+        "batch": 1,
+        "context": 512,
+        "reasoning": false,
+        "chosen_k": 0,
+        "k": {
+          "4": {
+            "predicted_speedup": 0.7524939968407864,
+            "measured_speedup": 0.8167490582948399
+          },
+          "8": {
+            "predicted_speedup": 0.810760038470009,
+            "measured_speedup": 0.9314651487894583
+          },
+          "12": {
+            "predicted_speedup": 0.8625801670791209,
+            "measured_speedup": 0.4212009614498718
+          }
+        }
+      },
+      {
+        "run": 3,
+        "batch": 1,
+        "context": 2048,
+        "reasoning": true,
+        "chosen_k": 0,
+        "k": {
+          "4": {
+            "predicted_speedup": 0.7031848421698106,
+            "measured_speedup": 0.8033288209716855
+          },
+          "8": {
+            "predicted_speedup": 0.7027432503314868,
+            "measured_speedup": 0.7293110438305508
+          },
+          "12": {
+            "predicted_speedup": 0.6628188401085906,
+            "measured_speedup": 0.6598597814055527
+          }
+        }
+      },
+      {
+        "run": 3,
+        "batch": 1,
+        "context": 8192,
+        "reasoning": true,
+        "chosen_k": 0,
+        "k": {
+          "4": {
+            "predicted_speedup": 0.7414483929347362,
+            "measured_speedup": 0.8897122848316185
+          },
+          "8": {
+            "predicted_speedup": 0.7436745638389034,
+            "measured_speedup": 0.8585715136185198
+          },
+          "12": {
+            "predicted_speedup": 0.7030917888103673,
+            "measured_speedup": 0.799881102381102
+          }
+        }
+      }
+    ],
+    "policies": {
+      "0": {
+        "fixed-0": {
+          "tokens_per_second": 5222.073149825524,
+          "geomean_speedup": 1.0
+        },
+        "fixed-4": {
+          "tokens_per_second": 6156.247997203462,
+          "geomean_speedup": 1.0591082484231078
+        },
+        "fixed-8": {
+          "tokens_per_second": 6615.635130112182,
+          "geomean_speedup": 1.1098364062127901
+        },
+        "fixed-12": {
+          "tokens_per_second": 6177.313447222048,
+          "geomean_speedup": 1.0151708380459141
+        },
+        "cost-model-held-out-cell": {
+          "tokens_per_second": 6566.649676961975,
+          "geomean_speedup": 1.1537584626571133
+        },
+        "oracle-per-cell": {
+          "tokens_per_second": 6781.489662966275,
+          "geomean_speedup": 1.1771205022059248
+        }
+      },
+      "1": {
+        "fixed-0": {
+          "tokens_per_second": 6032.9873418895295,
+          "geomean_speedup": 1.0
+        },
+        "fixed-4": {
+          "tokens_per_second": 5609.672981639624,
+          "geomean_speedup": 0.9230029151853796
+        },
+        "fixed-8": {
+          "tokens_per_second": 6254.671815378805,
+          "geomean_speedup": 1.0180958128577007
+        },
+        "fixed-12": {
+          "tokens_per_second": 5487.979133664819,
+          "geomean_speedup": 0.89385542204036
+        },
+        "cost-model-held-out-cell": {
+          "tokens_per_second": 5709.988159502646,
+          "geomean_speedup": 0.9480086288375197
+        },
+        "oracle-per-cell": {
+          "tokens_per_second": 6416.18618338236,
+          "geomean_speedup": 1.05133396305728
+        }
+      },
+      "2": {
+        "fixed-0": {
+          "tokens_per_second": 5261.90659450829,
+          "geomean_speedup": 1.0
+        },
+        "fixed-4": {
+          "tokens_per_second": 6398.82351700987,
+          "geomean_speedup": 1.0706516753450293
+        },
+        "fixed-8": {
+          "tokens_per_second": 6653.796900000616,
+          "geomean_speedup": 1.101909902011953
+        },
+        "fixed-12": {
+          "tokens_per_second": 6331.510489146438,
+          "geomean_speedup": 1.033287206422818
+        },
+        "cost-model-held-out-cell": {
+          "tokens_per_second": 6716.458860167943,
+          "geomean_speedup": 1.1583125152377247
+        },
+        "oracle-per-cell": {
+          "tokens_per_second": 6862.640994072251,
+          "geomean_speedup": 1.1799626495204893
+        }
+      },
+      "3": {
+        "fixed-0": {
+          "tokens_per_second": 324.5442021389434,
+          "geomean_speedup": 1.0
+        },
+        "fixed-4": {
+          "tokens_per_second": 274.6210276165996,
+          "geomean_speedup": 0.8357515537536351
+        },
+        "fixed-8": {
+          "tokens_per_second": 257.09724568978874,
+          "geomean_speedup": 0.8355105890889511
+        },
+        "fixed-12": {
+          "tokens_per_second": 235.31451890632874,
+          "geomean_speedup": 0.605790069354397
+        },
+        "cost-model-held-out-cell": {
+          "tokens_per_second": 324.5442021389434,
+          "geomean_speedup": 1.0
+        },
+        "oracle-per-cell": {
+          "tokens_per_second": 324.5442021389434,
+          "geomean_speedup": 1.0
+        }
+      }
+    },
+    "median_speedup_error": 0.0464966239824407,
+    "mean_speedup_error": 0.07577639617591547
+  },
+  "variants": {
+    "paper-terms-only": {
+      "policies": {
+        "0": {
+          "fixed-0": {
+            "tokens_per_second": 5222.073149825524,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 6156.247997203462,
+            "geomean_speedup": 1.0591082484231078
+          },
+          "fixed-8": {
+            "tokens_per_second": 6615.635130112182,
+            "geomean_speedup": 1.1098364062127901
+          },
+          "fixed-12": {
+            "tokens_per_second": 6177.313447222048,
+            "geomean_speedup": 1.0151708380459141
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 6255.2713574946765,
+            "geomean_speedup": 1.1164924286170206
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 6781.489662966275,
+            "geomean_speedup": 1.1771205022059248
+          }
+        },
+        "1": {
+          "fixed-0": {
+            "tokens_per_second": 6032.9873418895295,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 5609.672981639624,
+            "geomean_speedup": 0.9230029151853796
+          },
+          "fixed-8": {
+            "tokens_per_second": 6254.671815378805,
+            "geomean_speedup": 1.0180958128577007
+          },
+          "fixed-12": {
+            "tokens_per_second": 5487.979133664819,
+            "geomean_speedup": 0.89385542204036
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 5609.672981639624,
+            "geomean_speedup": 0.9230029151853796
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 6416.18618338236,
+            "geomean_speedup": 1.05133396305728
+          }
+        },
+        "2": {
+          "fixed-0": {
+            "tokens_per_second": 5261.90659450829,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 6398.82351700987,
+            "geomean_speedup": 1.0706516753450293
+          },
+          "fixed-8": {
+            "tokens_per_second": 6653.796900000616,
+            "geomean_speedup": 1.101909902011953
+          },
+          "fixed-12": {
+            "tokens_per_second": 6331.510489146438,
+            "geomean_speedup": 1.033287206422818
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 6504.627458539698,
+            "geomean_speedup": 1.1356761564327595
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 6862.640994072251,
+            "geomean_speedup": 1.1799626495204893
+          }
+        },
+        "3": {
+          "fixed-0": {
+            "tokens_per_second": 324.5442021389434,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 274.6210276165996,
+            "geomean_speedup": 0.8357515537536351
+          },
+          "fixed-8": {
+            "tokens_per_second": 257.09724568978874,
+            "geomean_speedup": 0.8355105890889511
+          },
+          "fixed-12": {
+            "tokens_per_second": 235.31451890632874,
+            "geomean_speedup": 0.605790069354397
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 324.5442021389434,
+            "geomean_speedup": 1.0
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 324.5442021389434,
+            "geomean_speedup": 1.0
+          }
+        }
+      },
+      "median_speedup_error": 0.0829114083669451,
+      "mean_speedup_error": 0.11818685515022098
+    },
+    "no-budget-floor": {
+      "policies": {
+        "0": {
+          "fixed-0": {
+            "tokens_per_second": 5222.073149825524,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 6156.247997203462,
+            "geomean_speedup": 1.0591082484231078
+          },
+          "fixed-8": {
+            "tokens_per_second": 6615.635130112182,
+            "geomean_speedup": 1.1098364062127901
+          },
+          "fixed-12": {
+            "tokens_per_second": 6177.313447222048,
+            "geomean_speedup": 1.0151708380459141
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 6566.649676961975,
+            "geomean_speedup": 1.1537584626571133
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 6781.489662966275,
+            "geomean_speedup": 1.1771205022059248
+          }
+        },
+        "1": {
+          "fixed-0": {
+            "tokens_per_second": 6032.9873418895295,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 5609.672981639624,
+            "geomean_speedup": 0.9230029151853796
+          },
+          "fixed-8": {
+            "tokens_per_second": 6254.671815378805,
+            "geomean_speedup": 1.0180958128577007
+          },
+          "fixed-12": {
+            "tokens_per_second": 5487.979133664819,
+            "geomean_speedup": 0.89385542204036
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 5709.988159502646,
+            "geomean_speedup": 0.9480086288375197
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 6416.18618338236,
+            "geomean_speedup": 1.05133396305728
+          }
+        },
+        "2": {
+          "fixed-0": {
+            "tokens_per_second": 5261.90659450829,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 6398.82351700987,
+            "geomean_speedup": 1.0706516753450293
+          },
+          "fixed-8": {
+            "tokens_per_second": 6653.796900000616,
+            "geomean_speedup": 1.101909902011953
+          },
+          "fixed-12": {
+            "tokens_per_second": 6331.510489146438,
+            "geomean_speedup": 1.033287206422818
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 6716.458860167943,
+            "geomean_speedup": 1.1583125152377247
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 6862.640994072251,
+            "geomean_speedup": 1.1799626495204893
+          }
+        },
+        "3": {
+          "fixed-0": {
+            "tokens_per_second": 324.5442021389434,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 274.6210276165996,
+            "geomean_speedup": 0.8357515537536351
+          },
+          "fixed-8": {
+            "tokens_per_second": 257.09724568978874,
+            "geomean_speedup": 0.8355105890889511
+          },
+          "fixed-12": {
+            "tokens_per_second": 235.31451890632874,
+            "geomean_speedup": 0.605790069354397
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 324.5442021389434,
+            "geomean_speedup": 1.0
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 324.5442021389434,
+            "geomean_speedup": 1.0
+          }
+        }
+      },
+      "median_speedup_error": 0.046188912588625675,
+      "mean_speedup_error": 0.07901797136740041
+    },
+    "no-step-constant": {
+      "policies": {
+        "0": {
+          "fixed-0": {
+            "tokens_per_second": 5222.073149825524,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 6156.247997203462,
+            "geomean_speedup": 1.0591082484231078
+          },
+          "fixed-8": {
+            "tokens_per_second": 6615.635130112182,
+            "geomean_speedup": 1.1098364062127901
+          },
+          "fixed-12": {
+            "tokens_per_second": 6177.313447222048,
+            "geomean_speedup": 1.0151708380459141
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 6509.913636117264,
+            "geomean_speedup": 1.1371018726903241
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 6781.489662966275,
+            "geomean_speedup": 1.1771205022059248
+          }
+        },
+        "1": {
+          "fixed-0": {
+            "tokens_per_second": 6032.9873418895295,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 5609.672981639624,
+            "geomean_speedup": 0.9230029151853796
+          },
+          "fixed-8": {
+            "tokens_per_second": 6254.671815378805,
+            "geomean_speedup": 1.0180958128577007
+          },
+          "fixed-12": {
+            "tokens_per_second": 5487.979133664819,
+            "geomean_speedup": 0.89385542204036
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 6066.6923370640425,
+            "geomean_speedup": 0.9954420358620137
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 6416.18618338236,
+            "geomean_speedup": 1.05133396305728
+          }
+        },
+        "2": {
+          "fixed-0": {
+            "tokens_per_second": 5261.90659450829,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 6398.82351700987,
+            "geomean_speedup": 1.0706516753450293
+          },
+          "fixed-8": {
+            "tokens_per_second": 6653.796900000616,
+            "geomean_speedup": 1.101909902011953
+          },
+          "fixed-12": {
+            "tokens_per_second": 6331.510489146438,
+            "geomean_speedup": 1.033287206422818
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 6658.04772243267,
+            "geomean_speedup": 1.1511516389004715
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 6862.640994072251,
+            "geomean_speedup": 1.1799626495204893
+          }
+        },
+        "3": {
+          "fixed-0": {
+            "tokens_per_second": 324.5442021389434,
+            "geomean_speedup": 1.0
+          },
+          "fixed-4": {
+            "tokens_per_second": 274.6210276165996,
+            "geomean_speedup": 0.8357515537536351
+          },
+          "fixed-8": {
+            "tokens_per_second": 257.09724568978874,
+            "geomean_speedup": 0.8355105890889511
+          },
+          "fixed-12": {
+            "tokens_per_second": 235.31451890632874,
+            "geomean_speedup": 0.605790069354397
+          },
+          "cost-model-held-out-cell": {
+            "tokens_per_second": 324.5442021389434,
+            "geomean_speedup": 1.0
+          },
+          "oracle-per-cell": {
+            "tokens_per_second": 324.5442021389434,
+            "geomean_speedup": 1.0
+          }
+        }
+      },
+      "median_speedup_error": 0.12734452380772598,
+      "mean_speedup_error": 0.47868183319760327
+    }
+  },
+  "untested_predictions": [
+    {
+      "batch": 1,
+      "context": 512,
+      "reasoning": false,
+      "speedup_by_k": {
+        "2": 0.672160115742282,
+        "4": 0.766782228322841,
+        "6": 0.7948534156830793,
+        "8": 0.8203243347066993,
+        "12": 0.8689010725074945,
+        "16": 0.8664114778135473,
+        "24": 0.8844179552181076
+      },
+      "k8_speedup_with_budget_floor_64": 0.8210750827556212
+    },
+    {
+      "batch": 8,
+      "context": 512,
+      "reasoning": false,
+      "speedup_by_k": {
+        "2": 0.8111142750576584,
+        "4": 0.8702253727368948,
+        "6": 0.8853069601100652,
+        "8": 0.8992994264905824,
+        "12": 0.9260310679482813,
+        "16": 0.9235291822764503,
+        "24": 0.9326353069059253
+      },
+      "k8_speedup_with_budget_floor_64": 0.9026348584243247
+    },
+    {
+      "batch": 32,
+      "context": 2048,
+      "reasoning": false,
+      "speedup_by_k": {
+        "2": 0.985507792160848,
+        "4": 0.9979532712921152,
+        "6": 1.0008717224550925,
+        "8": 1.003532967228963,
+        "12": 1.0084676237036148,
+        "16": 1.0079819135110346,
+        "24": 1.009603923649539
+      },
+      "k8_speedup_with_budget_floor_64": 1.0048573086438155
+    },
+    {
+      "batch": 1,
+      "context": 2048,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 0.5857434561883699,
+        "4": 0.71726196059054,
+        "6": 0.6892774604244867,
+        "8": 0.7114716477257282,
+        "12": 0.6688105800514619,
+        "16": 0.7522686348143547,
+        "24": 0.7684362273480836
+      },
+      "k8_speedup_with_budget_floor_64": 0.7116974244516897
+    },
+    {
+      "batch": 8,
+      "context": 512,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 0.62086349921638,
+        "4": 0.7536950589284331,
+        "6": 0.7213728077184793,
+        "8": 0.7425888646767513,
+        "12": 0.6961141985043396,
+        "16": 0.7812903217816047,
+        "24": 0.7965218546251179
+      },
+      "k8_speedup_with_budget_floor_64": 0.7477549228446327
+    },
+    {
+      "batch": 1,
+      "context": 8192,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 0.618267465243026,
+        "4": 0.7581613464363741,
+        "6": 0.7304997627536784,
+        "8": 0.7546771141919506,
+        "12": 0.7110940543671995,
+        "16": 0.7992294077328201,
+        "24": 0.8169247085176692
+      },
+      "k8_speedup_with_budget_floor_64": 0.7546771141919506
+    },
+    {
+      "batch": 16,
+      "context": 2048,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 0.7618473354993227,
+        "4": 0.9244066023553618,
+        "6": 0.890521901339384,
+        "8": 0.917882002339764,
+        "12": 0.8658292021537286,
+        "16": 0.9679713725844236,
+        "24": 0.9877489143003569
+      },
+      "k8_speedup_with_budget_floor_64": 0.9214627066583527
+    },
+    {
+      "batch": 24,
+      "context": 2048,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 0.8264739582472977,
+        "4": 0.9994808880643868,
+        "6": 0.9637020720041913,
+        "8": 0.9927944584457191,
+        "12": 0.9376706856184135,
+        "16": 1.0459769443435754,
+        "24": 1.066947964593439
+      },
+      "k8_speedup_with_budget_floor_64": 0.9979649775522349
+    },
+    {
+      "batch": 48,
+      "context": 1024,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 0.8431302512682085,
+        "4": 1.001525154300799,
+        "6": 0.9550800448200413,
+        "8": 0.977997827584181,
+        "12": 0.9159740097514929,
+        "16": 1.0191883445354895,
+        "24": 1.0351855672774923
+      },
+      "k8_speedup_with_budget_floor_64": 0.9977361669142656
+    },
+    {
+      "batch": 32,
+      "context": 2048,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 0.8784501939145093,
+        "4": 1.0594976176540254,
+        "6": 1.0222984378561424,
+        "8": 1.0527217938087206,
+        "12": 0.995271525091863,
+        "16": 1.1082720099785728,
+        "24": 1.1301534852462753
+      },
+      "k8_speedup_with_budget_floor_64": 1.0593076727235455
+    },
+    {
+      "batch": 16,
+      "context": 4096,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 0.8685249727910711,
+        "4": 1.0610336822883533,
+        "6": 1.0324875577100743,
+        "8": 1.0680727540252666,
+        "12": 1.0165941017558224,
+        "16": 1.1338941390469333,
+        "24": 1.1601265728458525
+      },
+      "k8_speedup_with_budget_floor_64": 1.0680727540252666
+    },
+    {
+      "batch": 128,
+      "context": 512,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 0.9009583617668339,
+        "4": 1.039393984350378,
+        "6": 0.975471067045634,
+        "8": 0.9899198655264286,
+        "12": 0.9165793133308486,
+        "16": 1.0152477755537657,
+        "24": 1.024869097438841
+      },
+      "k8_speedup_with_budget_floor_64": 1.0327291628646773
+    },
+    {
+      "batch": 64,
+      "context": 2048,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 1.0132384310199891,
+        "4": 1.213652334637829,
+        "6": 1.1731883960461638,
+        "8": 1.2068099244378914,
+        "12": 1.1439114870282683,
+        "16": 1.2680144984127308,
+        "24": 1.2920577929786106
+      },
+      "k8_speedup_with_budget_floor_64": 1.2176238896224412
+    },
+    {
+      "batch": 64,
+      "context": 4096,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 1.1791118185022709,
+        "4": 1.435735007780658,
+        "6": 1.4158919051642422,
+        "8": 1.4679151229173142,
+        "12": 1.4165377388129918,
+        "16": 1.5647476786824428,
+        "24": 1.6035602818376948
+      },
+      "k8_speedup_with_budget_floor_64": 1.4679151229173142
+    },
+    {
+      "batch": 32,
+      "context": 8192,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 1.2029110320294552,
+        "4": 1.486040503852099,
+        "6": 1.48373308845361,
+        "8": 1.5474906692311874,
+        "12": 1.5098373264768028,
+        "16": 1.6682279551999486,
+        "24": 1.7173922600049796
+      },
+      "k8_speedup_with_budget_floor_64": 1.5474906692311874
+    },
+    {
+      "batch": 128,
+      "context": 2048,
+      "reasoning": true,
+      "speedup_by_k": {
+        "2": 1.1372115888041765,
+        "4": 1.3535759434159738,
+        "6": 1.3106286096770912,
+        "8": 1.3468766345053753,
+        "12": 1.2796967403064057,
+        "16": 1.4126816464525478,
+        "24": 1.4384685112942959
+      },
+      "k8_speedup_with_budget_floor_64": 1.362274193992749
+    }
+  ]
+}
