@@ -1,0 +1,17 @@
+{
+  "constants": [
+    0.0028016048086062567,
+    1.9375824552461953e-05,
+    3.103653102236956e-08,
+    0.004226598458579305
+  ],
+  "priors": {
+    "chat/k=4": 0.9806051202482544,
+    "chat/k=8": 0.9780077619663649,
+    "chat/k=12": 0.9917653113741637,
+    "reasoning/k=4": 0.952539535174831,
+    "reasoning/k=8": 0.9467823035327265,
+    "reasoning/k=12": 0.945651426296995
+  },
+  "source": "constants: summary/cost_model.json; priors: per-token acceptance on calibration batches of grid-accept/grid-accept-20261202T013307Z"
+}
